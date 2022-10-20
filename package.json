@@ -5,11 +5,11 @@
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
-    "start": "react-native start",
+    "start": "node init && react-native start",
     "clean": "cd android && gradlew clean && cd ..",
     "clean-and-run": "cd android && gradlew clean && cd .. && react-native run-android",
     "nodeify": "rn-nodeify --install --hack ",
-    "build": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res/ && cd android && gradlew assembleRelease && cd ..",
+    "build": "node init && react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res/ && cd android && gradlew assembleRelease && cd ..",
     "generate-apk": "npm run clean && npm install && npm run nodeify && npm run build",
     "test": "jest",
     "lint": "eslint ."
@@ -62,7 +62,7 @@
     "react-native-progress": "^4.0.2",
     "react-native-push-notification": "^3.1.9",
     "react-native-randombytes": "^3.5.3",
-    "react-native-reanimated": "^1.7.0",
+    "react-native-reanimated": "^2.10.0",
     "react-native-safe-area-context": "^0.7.3",
     "react-native-screens": "^2.4.0",
     "react-native-svg": "^11.0.1",
